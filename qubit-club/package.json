@@ -1,0 +1,32 @@
+{
+  "name": "qubit-club-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Qubit — the quantum computing club at the German University in Cairo",
+  "scripts": {
+    "members": "node scripts/build-members.mjs",
+    "predev": "npm run members",
+    "prebuild": "npm run members",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.0.6",
+    "@react-three/fiber": "^9.1.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.175.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}
