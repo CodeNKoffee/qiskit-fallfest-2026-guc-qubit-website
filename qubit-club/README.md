@@ -66,4 +66,4 @@ Directory** to `qubit-club`. Leave the Qiskit project's root as it is.
 
 ## Languages
 
-The site switches between English, French and Arabic (right-to-left) from the globe button in the header. The choice is remembered in the browser. All text lives in `src/lib/i18n.tsx`: edit the three blocks there to change wording, and add new role titles to `roleDict` so they translate on the board and the token page. Member names are not translated.
+The site switches between English, French, German and Arabic (right-to-left) from the globe button in the header. The choice is remembered in the browser. All text lives in `src/lib/i18n.tsx`: edit the four blocks there to change wording, and add new role titles to `roleDict` so they translate on the board and the token page. Member names are not translated.

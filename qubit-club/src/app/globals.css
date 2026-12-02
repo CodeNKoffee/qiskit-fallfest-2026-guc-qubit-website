@@ -107,3 +107,8 @@ html[lang="ar"] h1.display, html[lang="ar"] h2.display { line-height: 1.2; }
 /* French runs longer than English: keep the hero headline inside small screens. */
 html[lang="fr"] #top h1 { font-size: clamp(1.5rem, 7.4vw, 5rem); }
 @media (min-width: 1024px) { html[lang="fr"] #top h1 { font-size: clamp(2.6rem, 4.3vw, 3.9rem); } }
+
+/* German compounds are long: keep the hero headline inside small screens. */
+html[lang="de"] #top h1 { font-size: clamp(1.5rem, 7.2vw, 5rem); }
+@media (min-width: 1024px) { html[lang="de"] #top h1 { font-size: clamp(2.6rem, 4.2vw, 3.8rem); } }
+html[lang="de"] .card-title, html[lang="de"] h2.display { hyphens: auto; overflow-wrap: anywhere; }

@@ -2,10 +2,11 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
-export type Lang = "en" | "fr" | "ar";
+export type Lang = "en" | "fr" | "de" | "ar";
 export const LANGS: { code: Lang; label: string; name: string }[] = [
   { code: "en", label: "EN", name: "English" },
   { code: "fr", label: "FR", name: "Français" },
+  { code: "de", label: "DE", name: "Deutsch" },
   { code: "ar", label: "ع", name: "العربية" },
 ];
 
@@ -191,34 +192,94 @@ const ar: Record<Key, string> = {
   footerCredit: "© {year} كيوبت. من تطوير حاتم سليمان.",
 };
 
-const dict: Record<Lang, Record<Key, string>> = { en, fr, ar };
+const de: Record<Key, string> = {
+  home: "Qubit Startseite",
+  navHall: "Ruhmeshalle",
+  navBoard: "Vorstand",
+  navToken: "Dein Token",
+  navQiskit: "Qiskit Fall Fest",
+  findToken: "Token finden",
+  myToken: "Mein Token",
+  language: "Sprache",
+  university: "Deutsche Universität in Kairo",
+  longName: "Qubit — Quantencomputing-Club",
+  and: "und",
+  heroEyebrow: "Gegründet {year} · {university}",
+  heroTitle: "Quanten,\nvon Studierenden\ngebaut.",
+  heroBody: "{longName} an der Deutschen Universität in Kairo. Gegründet {year} von {names} und seither von Studierenden geleitet.",
+  enterHall: "Zur Ruhmeshalle",
+  studentLed: "Von Studierenden geleitet seit {year}",
+  membersOver: "{count} Mitglieder im Lauf der Jahre",
+  heroCardTitle: "Qubit · gegr. {year}",
+  heroCardSub: "{founders} Mitgründer · {presidents} Präsidenten",
+  hallEyebrow: "Nur Präsidenten",
+  hallTitle: "Ruhmeshalle",
+  hallBody:
+    "Jede Ära von Qubit hatte einen Präsidenten. Das sind die Studierenden, die den Club geleitet haben, in zeitlicher Reihenfolge. Alle anderen, die je bei Qubit mitgemacht haben, finden ihren Platz im Token weiter unten.",
+  cofoundedBy: "Mitgegründet {year} von",
+  now: "Aktuell",
+  president: "Präsident",
+  cofounder: "Mitgründer",
+  boardTitle: "Der Vorstand",
+  boardBody: "Die Studierenden, die Qubit dieses Jahr leiten: der Vorstand und die Leitungen der einzelnen Teams.",
+  highBoard: "Vorstand",
+  heads: "Teamleitungen",
+  tokenEyebrow: "Jedes Mitglied, jede Rolle",
+  tokenTitle: "Dein Token.\nDeine Geschichte.",
+  tokenBody:
+    "Jede Person, die bei Qubit dabei war, hat einen vierstelligen Token. Gib deinen ein und er zeigt alle Rollen, die du innehattest, vom Einlass-Team bis zur Vizepräsidentschaft. Die ersten drei gehören den Mitgründern.",
+  tokenLabel: "Gib deinen vierstelligen Token ein",
+  numberPad: "Zahlenfeld",
+  deleteDigit: "Letzte Ziffer löschen",
+  clear: "Löschen",
+  reading: "Token {code} wird gelesen…",
+  tokenWord: "Token {code}",
+  noRecord: "Noch kein Eintrag",
+  noRecordBody: "Dieser Token wurde nicht vergeben, oder deine Angaben werden noch ergänzt. Frag ein Komiteemitglied oder schreib an",
+  cofoundedIn: "Hat Qubit {year} mitgegründet.",
+  qubitRoles: "Rollen bei Qubit",
+  roleCount: "{n} Rollen in {y} Jahren.",
+  roleCountOne: "{n} Rolle in {y} Jahren.",
+  roleCountOneYear: "{n} Rollen in {y} Jahr.",
+  roleCountOneOne: "{n} Rolle in {y} Jahr.",
+  qiskitRoles: "Qiskit Fall Fest",
+  qiskitEyebrow: "Unsere größte Veranstaltung",
+  qiskitTitle: "IBM Qiskit Fall Fest 2026: Ägypten",
+  qiskitBody:
+    "Qubit richtet die ägyptische Ausgabe an der Deutschen Universität in Kairo aus: ein praxisnaher, anfängerfreundlicher Einstieg ins Quantencomputing, mit Hackathon und offiziellen IBM-Quantum-Zertifikaten.",
+  visitEvent: "Zur Veranstaltungsseite",
+  footerAbout: "{longName} an der Deutschen Universität in Kairo. Gegründet {year}.",
+  footerCredit: "© {year} Qubit. Entwickelt von Hatem Soliman.",
+};
 
-const roleDict: Record<string, [string, string]> = {
-  President: ["Président", "رئيس"],
-  "Vice President": ["Vice-président", "نائب الرئيس"],
-  "Vice President of Technology": ["Vice-président technique", "نائب الرئيس للتكنولوجيا"],
-  "Head of Fundraising": ["Responsable de la collecte de fonds", "رئيس التمويل"],
-  "Head of HR": ["Responsable RH", "رئيس الموارد البشرية"],
-  "Head of PR": ["Responsable des relations publiques", "رئيس العلاقات العامة"],
-  "Head of Social Media": ["Responsable des réseaux sociaux", "رئيس وسائل التواصل الاجتماعي"],
-  "Head of PR and Social Media": ["Responsable RP et réseaux sociaux", "رئيس العلاقات العامة والتواصل الاجتماعي"],
-  "Consultant and Club Advisor": ["Consultant et conseiller du club", "مستشار النادي"],
-  "Social Media team": ["Équipe réseaux sociaux", "فريق التواصل الاجتماعي"],
-  "Technical team": ["Équipe technique", "الفريق التقني"],
-  Member: ["Membre", "عضو"],
-  Usher: ["Hôte d'accueil", "مضيف استقبال"],
-  "Co-organizer": ["Co-organisateur", "منظم مشارك"],
-  "Lead organizer": ["Organisateur principal", "منظم رئيسي"],
-  "Volunteer organizer": ["Organisateur bénévole", "منظم متطوع"],
-  "Director of Human Resources": ["Directeur des ressources humaines", "مدير الموارد البشرية"],
-  "Director of Public Relations": ["Directeur des relations publiques", "مدير العلاقات العامة"],
-  "Director of Media": ["Directeur des médias", "مدير الإعلام"],
-  "Director of Technology": ["Directeur technique", "مدير التقنية"],
+const dict: Record<Lang, Record<Key, string>> = { en, fr, de, ar };
+
+const roleDict: Record<string, [string, string, string]> = {
+  President: ["Président", "رئيس", "Präsident"],
+  "Vice President": ["Vice-président", "نائب الرئيس", "Vizepräsident"],
+  "Vice President of Technology": ["Vice-président technique", "نائب الرئيس للتكنولوجيا", "Vizepräsident für Technik"],
+  "Head of Fundraising": ["Responsable de la collecte de fonds", "رئيس التمويل", "Leitung Fundraising"],
+  "Head of HR": ["Responsable RH", "رئيس الموارد البشرية", "Leitung Personal"],
+  "Head of PR": ["Responsable des relations publiques", "رئيس العلاقات العامة", "Leitung Öffentlichkeitsarbeit"],
+  "Head of Social Media": ["Responsable des réseaux sociaux", "رئيس وسائل التواصل الاجتماعي", "Leitung Social Media"],
+  "Head of PR and Social Media": ["Responsable RP et réseaux sociaux", "رئيس العلاقات العامة والتواصل الاجتماعي", "Leitung PR und Social Media"],
+  "Consultant and Club Advisor": ["Consultant et conseiller du club", "مستشار النادي", "Berater und Clubberater"],
+  "Social Media team": ["Équipe réseaux sociaux", "فريق التواصل الاجتماعي", "Social-Media-Team"],
+  "Technical team": ["Équipe technique", "الفريق التقني", "Technikteam"],
+  Member: ["Membre", "عضو", "Mitglied"],
+  Usher: ["Hôte d'accueil", "مضيف استقبال", "Einlasshelfer"],
+  "Co-organizer": ["Co-organisateur", "منظم مشارك", "Mitorganisator"],
+  "Lead organizer": ["Organisateur principal", "منظم رئيسي", "Hauptorganisator"],
+  "Volunteer organizer": ["Organisateur bénévole", "منظم متطوع", "Freiwilliger Organisator"],
+  "Director of Human Resources": ["Directeur des ressources humaines", "مدير الموارد البشرية", "Direktor Personal"],
+  "Director of Public Relations": ["Directeur des relations publiques", "مدير العلاقات العامة", "Direktor Öffentlichkeitsarbeit"],
+  "Director of Media": ["Directeur des médias", "مدير الإعلام", "Direktor Medien"],
+  "Director of Technology": ["Directeur technique", "مدير التقنية", "Direktor Technik"],
   // team names inside parentheses
-  PR: ["RP", "العلاقات العامة"],
-  HR: ["RH", "الموارد البشرية"],
-  "HR team": ["équipe RH", "فريق الموارد البشرية"],
-  "PR team": ["équipe RP", "فريق العلاقات العامة"],
+  PR: ["RP", "العلاقات العامة", "PR"],
+  HR: ["RH", "الموارد البشرية", "Personal"],
+  "HR team": ["équipe RH", "فريق الموارد البشرية", "Personalteam"],
+  "PR team": ["équipe RP", "فريق العلاقات العامة", "PR-Team"],
 };
 
 type Ctx = {
@@ -240,7 +301,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     let saved: string | null = null;
     try { saved = localStorage.getItem(STORAGE); } catch { /* storage blocked */ }
     const guess = (navigator.language || "en").slice(0, 2);
-    const next = (["en", "fr", "ar"] as const).find((l) => l === saved) ?? (["fr", "ar"] as const).find((l) => l === guess) ?? "en";
+    const next = (["en", "fr", "de", "ar"] as const).find((l) => l === saved) ?? (["fr", "de", "ar"] as const).find((l) => l === guess) ?? "en";
     setLangState(next);
   }, []);
 
@@ -260,7 +321,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     const one = (s: string) => {
       if (lang === "en") return s;
       const hit = roleDict[s];
-      return hit ? hit[lang === "fr" ? 0 : 1] : s;
+      return hit ? hit[lang === "fr" ? 0 : lang === "ar" ? 1 : 2] : s;
     };
     // "Usher (HR team)" and "Member (PR)": translate both parts.
     const role = (title: string) => {
