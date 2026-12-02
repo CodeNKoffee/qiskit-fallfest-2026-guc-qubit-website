@@ -16,7 +16,7 @@ export const members: Member[] = [
   },
   {
     "code": "0002",
-    "name": "Ziad",
+    "name": "Zeyad Attia",
     "founder": true,
     "roles": [],
     "qiskit": []
@@ -62,11 +62,11 @@ export const members: Member[] = [
     "roles": [
       {
         "years": "2024-2025",
-        "title": "FR"
+        "title": "Head of Fundraising"
       },
       {
         "years": "2025-2026",
-        "title": "Consultant"
+        "title": "Consultant and Club Advisor"
       },
       {
         "years": "2026-2027",
@@ -96,6 +96,94 @@ export const members: Member[] = [
       {
         "years": "2024-2025",
         "title": "President"
+      }
+    ],
+    "qiskit": []
+  },
+  {
+    "code": "9292",
+    "name": "Amouri",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2023-2024",
+        "title": "Vice President"
+      }
+    ],
+    "qiskit": []
+  },
+  {
+    "code": "9621",
+    "name": "Youssef Figary",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2024-2025",
+        "title": "Vice President of Technology"
+      },
+      {
+        "years": "2025-2026",
+        "title": "Vice President of Technology"
+      }
+    ],
+    "qiskit": []
+  },
+  {
+    "code": "0547",
+    "name": "Zeyad Yasser",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2024-2025",
+        "title": "Vice President of Technology"
+      }
+    ],
+    "qiskit": []
+  },
+  {
+    "code": "6708",
+    "name": "Mariam John",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2024-2025",
+        "title": "Vice President"
+      }
+    ],
+    "qiskit": []
+  },
+  {
+    "code": "2650",
+    "name": "Farah Fahmy",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2024-2025",
+        "title": "Head of Social Media"
+      }
+    ],
+    "qiskit": []
+  },
+  {
+    "code": "9222",
+    "name": "Farah",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2024-2025",
+        "title": "Head of PR"
+      }
+    ],
+    "qiskit": []
+  },
+  {
+    "code": "9446",
+    "name": "Malak Anwar",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2025-2026",
+        "title": "Head of PR and Social Media"
       }
     ],
     "qiskit": []
@@ -152,6 +240,10 @@ export const members: Member[] = [
     "founder": false,
     "roles": [
       {
+        "years": "2025-2026",
+        "title": "Social Media team"
+      },
+      {
         "years": "2026-2027",
         "title": "Head of Social Media"
       }
@@ -170,7 +262,7 @@ export const members: Member[] = [
     "roles": [
       {
         "years": "2026-2027",
-        "title": "Head of FR"
+        "title": "Head of Fundraising"
       }
     ],
     "qiskit": [
@@ -196,7 +288,12 @@ export const members: Member[] = [
     "code": "5500",
     "name": "Abu-bakr",
     "founder": false,
-    "roles": [],
+    "roles": [
+      {
+        "years": "2025-2026",
+        "title": "Technical team"
+      }
+    ],
     "qiskit": [
       {
         "year": "2026",
@@ -208,7 +305,12 @@ export const members: Member[] = [
     "code": "1556",
     "name": "Mohamed Walid",
     "founder": false,
-    "roles": [],
+    "roles": [
+      {
+        "years": "2025-2026",
+        "title": "Technical team"
+      }
+    ],
     "qiskit": [
       {
         "year": "2026",

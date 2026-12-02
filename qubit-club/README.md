@@ -44,11 +44,14 @@ is listed as a head. Ushers are recorded as Qiskit roles, e.g. `2026|Usher (HR t
 
 The seed data covers only the people named so far. Check these:
 
-- **Youssef Adel's term** is entered as 2025–2026.
-- **"FR"** is shown as written. Spell it out in the CSV if it should read differently.
-- **Ali Waleed** is entered as Head of FR and as an usher on the HR team. Confirm he holds both.
+- **Zeyad Attia** is the co-founder referred to as "Ziad". Confirm the spelling.
+- **"Farah" (Head of PR, 2024-2025)** has no surname yet. She may be a different person from Farah Fahmy.
+- **Amouri** (VP, 2023-2024) is a single name until the full name is known.
+- **Raghad** is recorded as Social Media team in 2025-2026 (a member, not a head).
+- **Youssef Figary and Zeyad Yasser** are both "Vice President of Technology" in 2024-2025.
+- **Hatem Soliman's** 2025-2026 "ghost VP" is recorded as Consultant and Club Advisor only.
+- **Ali Waleed** is Head of Fundraising and an HR usher; his earlier history is still unknown.
 - **Pierre Emad Louka's** "Tech VP" is written out as Vice President of Technology.
-- **Ziad** has no surname yet.
 - **Qiskit Fall Fest link:** set `qiskitFallFestUrl` in `src/data/site.ts`. The
   button stays hidden while it is empty.
 
