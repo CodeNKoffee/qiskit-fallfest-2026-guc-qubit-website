@@ -66,10 +66,10 @@ export default function TokenSection() {
             autoComplete="off"
             placeholder="0000"
             aria-describedby="pin-result"
-            className="mt-3 w-full max-w-sm rounded-2xl border border-line bg-white px-5 py-4 text-center font-mono text-4xl font-medium tracking-[0.5em] text-ink shadow-sm outline-none placeholder:text-faint/50 focus:border-violet"
+            className="mt-3 w-full lg:max-w-sm rounded-2xl border border-line bg-white px-5 py-4 text-center font-mono text-4xl font-medium tracking-[0.5em] text-ink shadow-sm outline-none placeholder:text-faint/50 focus:border-violet"
           />
 
-          <div className="mt-4 grid max-w-sm grid-cols-3 gap-2.5" role="group" aria-label="Number pad">
+          <div className="mt-4 grid w-full lg:max-w-sm grid-cols-3 gap-2.5" role="group" aria-label="Number pad">
             {KEYS.map((k) => (
               <button
                 key={k}
