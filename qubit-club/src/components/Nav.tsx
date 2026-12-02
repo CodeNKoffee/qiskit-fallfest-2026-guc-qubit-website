@@ -2,6 +2,7 @@ import { site } from "@/data/site";
 
 const links = [
   { href: "#hall-of-fame", label: "Hall of Fame" },
+  { href: "#board", label: "The board" },
   { href: "#token", label: "Your token" },
   { href: "#qiskit", label: "Qiskit Fall Fest" },
 ];

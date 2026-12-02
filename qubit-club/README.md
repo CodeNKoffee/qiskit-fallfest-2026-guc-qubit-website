@@ -23,17 +23,22 @@ save as CSV, push. `npm run members` runs automatically before `dev` and
 
 | Column | Meaning |
 |---|---|
-| `code` | Four digits. **0001–0099 are reserved for co-founders.** Leave blank to get the next free code from 0100. |
+| `code` | Four digits. **0001–0099 are reserved for co-founders.** Leave blank and a code is derived from a hash of the name (0100–9999), so codes look arbitrary and do not reveal who joined when. |
 | `name` | Full name as it should appear. |
 | `founder` | `yes` for co-founders, otherwise blank. |
 | `roles` | Club roles as `YEARS\|Title`, separated by `;`. Example: `2024-2025\|Head of PR;2025-2026\|Vice President` |
 | `qiskit` | Qiskit Fall Fest roles as `YEAR\|Title`. Example: `2024\|Volunteer organizer;2025\|Co-organizer` |
 
-When you leave `code` blank the build prints the codes it assigned. Copy them
-into the CSV so each person's token stays fixed.
+When you leave `code` blank the build prints the codes it assigned. Run
+`npm run members:fix` to write them back into the CSV so each person's token
+stays fixed even if a name is later respelled.
 
 A person appears in the Hall of Fame when one of their roles is exactly
 `President`. The academic year marked "Now" is `currentEra` in `src/data/site.ts`.
+
+The **board** section is built from roles held in `currentEra`: the president and
+anyone titled `Vice President…` form the high board, and anyone titled `Head of …`
+is listed as a head. Ushers are recorded as Qiskit roles, e.g. `2026|Usher (HR team)`.
 
 ## Things to check before you publish
 
@@ -41,6 +46,8 @@ The seed data covers only the people named so far. Check these:
 
 - **Youssef Adel's term** is entered as 2025–2026.
 - **"FR"** is shown as written. Spell it out in the CSV if it should read differently.
+- **Ali Waleed** is entered as Head of FR and as an usher on the HR team. Confirm he holds both.
+- **Pierre Emad Louka's** "Tech VP" is written out as Vice President of Technology.
 - **Ziad** has no surname yet.
 - **Qiskit Fall Fest link:** set `qiskitFallFestUrl` in `src/data/site.ts`. The
   button stays hidden while it is empty.

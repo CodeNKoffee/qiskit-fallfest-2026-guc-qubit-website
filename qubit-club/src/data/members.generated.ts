@@ -39,20 +39,8 @@ export const members: Member[] = [
     ]
   },
   {
-    "code": "0100",
-    "name": "Mohammed ElAzab",
-    "founder": false,
-    "roles": [
-      {
-        "years": "2024-2025",
-        "title": "President"
-      }
-    ],
-    "qiskit": []
-  },
-  {
-    "code": "0101",
-    "name": "Islam Salem",
+    "code": "3008",
+    "name": "Islam Hatem Salem",
     "founder": false,
     "roles": [
       {
@@ -68,7 +56,7 @@ export const members: Member[] = [
     ]
   },
   {
-    "code": "0102",
+    "code": "9131",
     "name": "Hatem Soliman",
     "founder": false,
     "roles": [
@@ -101,10 +89,39 @@ export const members: Member[] = [
     ]
   },
   {
-    "code": "0103",
-    "name": "Dana Ashraf",
+    "code": "3858",
+    "name": "Mohammed ElAzab",
     "founder": false,
-    "roles": [],
+    "roles": [
+      {
+        "years": "2024-2025",
+        "title": "President"
+      }
+    ],
+    "qiskit": []
+  },
+  {
+    "code": "2196",
+    "name": "Pierre Emad Louka",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2026-2027",
+        "title": "Vice President of Technology"
+      }
+    ],
+    "qiskit": []
+  },
+  {
+    "code": "8841",
+    "name": "Dana Ashraf Ahmed",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2026-2027",
+        "title": "Head of HR"
+      }
+    ],
     "qiskit": [
       {
         "year": "2026",
@@ -113,10 +130,15 @@ export const members: Member[] = [
     ]
   },
   {
-    "code": "0104",
-    "name": "Fatma Bassuni",
+    "code": "6348",
+    "name": "Fatemah Amr Bassyoni",
     "founder": false,
-    "roles": [],
+    "roles": [
+      {
+        "years": "2026-2027",
+        "title": "Head of PR"
+      }
+    ],
     "qiskit": [
       {
         "year": "2026",
@@ -125,7 +147,41 @@ export const members: Member[] = [
     ]
   },
   {
-    "code": "0105",
+    "code": "7886",
+    "name": "Raghad Khaled Taher",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2026-2027",
+        "title": "Head of Social Media"
+      }
+    ],
+    "qiskit": [
+      {
+        "year": "2026",
+        "title": "Director of Media"
+      }
+    ]
+  },
+  {
+    "code": "6704",
+    "name": "Ali Waleed",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2026-2027",
+        "title": "Head of FR"
+      }
+    ],
+    "qiskit": [
+      {
+        "year": "2026",
+        "title": "Usher (HR team)"
+      }
+    ]
+  },
+  {
+    "code": "9946",
     "name": "Ali Hafez",
     "founder": false,
     "roles": [],
@@ -137,19 +193,7 @@ export const members: Member[] = [
     ]
   },
   {
-    "code": "0106",
-    "name": "Raghad",
-    "founder": false,
-    "roles": [],
-    "qiskit": [
-      {
-        "year": "2026",
-        "title": "Director of Media"
-      }
-    ]
-  },
-  {
-    "code": "0107",
+    "code": "5500",
     "name": "Abu-bakr",
     "founder": false,
     "roles": [],
@@ -161,7 +205,7 @@ export const members: Member[] = [
     ]
   },
   {
-    "code": "0108",
+    "code": "1556",
     "name": "Mohamed Walid",
     "founder": false,
     "roles": [],
@@ -169,6 +213,83 @@ export const members: Member[] = [
       {
         "year": "2026",
         "title": "Co-organizer"
+      }
+    ]
+  },
+  {
+    "code": "6919",
+    "name": "Jana Mohamed Eid",
+    "founder": false,
+    "roles": [],
+    "qiskit": [
+      {
+        "year": "2026",
+        "title": "Usher (HR team)"
+      }
+    ]
+  },
+  {
+    "code": "4619",
+    "name": "Razan Ahmed Heshmat",
+    "founder": false,
+    "roles": [],
+    "qiskit": [
+      {
+        "year": "2026",
+        "title": "Usher (HR team)"
+      }
+    ]
+  },
+  {
+    "code": "5931",
+    "name": "Zeyad Mohamed Nabeel",
+    "founder": false,
+    "roles": [],
+    "qiskit": [
+      {
+        "year": "2026",
+        "title": "Usher (HR team)"
+      }
+    ]
+  },
+  {
+    "code": "1930",
+    "name": "Rokaia Mohamed Morsy",
+    "founder": false,
+    "roles": [],
+    "qiskit": [
+      {
+        "year": "2026",
+        "title": "Usher (PR team)"
+      }
+    ]
+  },
+  {
+    "code": "1492",
+    "name": "Mohamed Ahmed Asaad",
+    "founder": false,
+    "roles": [
+      {
+        "years": "2026-2027",
+        "title": "Member (PR)"
+      }
+    ],
+    "qiskit": [
+      {
+        "year": "2026",
+        "title": "Usher (PR team)"
+      }
+    ]
+  },
+  {
+    "code": "5965",
+    "name": "Peter Nady",
+    "founder": false,
+    "roles": [],
+    "qiskit": [
+      {
+        "year": "2026",
+        "title": "Usher (PR team)"
       }
     ]
   }
