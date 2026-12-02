@@ -1,5 +1,6 @@
 import { members } from "@/data/members.generated";
 import { site } from "@/data/site";
+export { prettyYears, isCurrent, initials } from "./format";
 
 export type Role = { years: string; title: string };
 export type QiskitRole = { year: string; title: string };
@@ -13,8 +14,6 @@ export type Member = {
 
 export const byCode = new Map(members.map((m) => [m.code, m]));
 
-/** "2023-2024" -> "2023–2024" */
-export const prettyYears = (y: string) => y.replace("-", "–");
 
 const startYear = (years: string) => Number(years.slice(0, 4));
 
@@ -41,13 +40,3 @@ export const highBoard = currentRoles
   .filter((r) => /^(president|vice president)/i.test(r.title))
   .sort((a, b) => rank(a.title) - rank(b.title));
 export const heads = currentRoles.filter((r) => /^head of /i.test(r.title));
-
-export const isCurrent = (years: string) => years === site.currentEra;
-
-export const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join("")
-    .toUpperCase();

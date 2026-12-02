@@ -55,9 +55,12 @@ The seed data covers only the people named so far. Check these:
 
 ## Privacy
 
-Tokens are a fun lookup, not a lock. The site is static, so the member list ships
-to every visitor's browser, and anyone can read it or try all 10,000 codes. Keep
-only names and club roles in the CSV, and get members' agreement before listing them.
+Tokens are a fun lookup, not a lock. The member list stays on the server: the page
+only receives names, the presidents and the current board, and each token is checked
+through `/api/token`, which allows 10 tries a minute and 60 an hour per address. The
+counters live in memory per server instance, so this slows guessing down but does not
+stop a determined person: there are only 10,000 four-digit codes. Keep only names and
+club roles in the CSV, and get members' agreement before listing them.
 
 ## Deploying separately from the Qiskit site
 

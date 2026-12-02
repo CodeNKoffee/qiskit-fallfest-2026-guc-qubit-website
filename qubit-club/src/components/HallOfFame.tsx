@@ -1,10 +1,10 @@
 "use client";
 
-import { founders, initials, isCurrent, presidents, prettyYears } from "@/lib/members";
+import { initials, isCurrent, prettyYears, type PublicPresident } from "@/lib/format";
 import { site } from "@/data/site";
 import { useI18n } from "@/lib/i18n";
 
-export default function HallOfFame() {
+export default function HallOfFame({ founderNames, presidents }: { founderNames: string[]; presidents: PublicPresident[] }) {
   const { t } = useI18n();
   return (
     <section id="hall-of-fame" className="border-t border-line py-24 md:py-32">
@@ -18,20 +18,21 @@ export default function HallOfFame() {
         {/* Co-founders */}
         <div className="mt-12 flex flex-wrap items-center gap-3">
           <span className="eyebrow me-2">{t("cofoundedBy", { year: site.founded })}</span>
-          {founders.map((f) => (
-            <span key={f.code} className="inline-flex items-center gap-2.5 rounded-full bg-mist py-1.5 ps-1.5 pe-4 text-[0.95rem] font-semibold">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-xs text-white">{initials(f.name)}</span>
-              {f.name}
+          {founderNames.map((name) => (
+            <span key={name} className="inline-flex items-center gap-2.5 rounded-full bg-mist py-1.5 ps-1.5 pe-4 text-[0.95rem] font-semibold">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-xs text-white">{initials(name)}</span>
+              {name}
             </span>
           ))}
         </div>
 
         <ol className="mt-12 grid gap-5 md:grid-cols-2">
-          {presidents.map(({ member, years }) => {
+          {presidents.map((member) => {
+            const years = member.years;
             const now = isCurrent(years);
             return (
               <li
-                key={`${member.code}-${years}`}
+                key={`${member.name}-${years}`}
                 className={`relative flex min-h-[19rem] flex-col justify-between overflow-hidden rounded-[2rem] p-8 md:p-10 ${now ? "bg-ink text-white" : "bg-mist"}`}
               >
                 <p dir="ltr" className="display whitespace-nowrap text-start text-[clamp(1.7rem,3.6vw,2.6rem)]">{prettyYears(years)}</p>

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import TokenCanvas from "./TokenCanvas";
 import type { TokenStatus } from "./Token3D";
-import { byCode, prettyYears, type Member } from "@/lib/members";
+import { prettyYears, type PublicMember } from "@/lib/format";
 import { site } from "@/data/site";
 import { useI18n } from "@/lib/i18n";
 
@@ -13,24 +13,76 @@ export default function TokenSection() {
   const { t } = useI18n();
   const [digits, setDigits] = useState("");
   const [phase, setPhase] = useState<"idle" | "checking" | "done">("idle");
+  const [member, setMember] = useState<PublicMember | null>(null);
+  const [problem, setProblem] = useState<"rate" | "net" | null>(null);
+  const [needFour, setNeedFour] = useState(false);
+  const [demo, setDemo] = useState("");
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  // Four digits entered: let the token spin for a beat, then read it out.
+  // Four digits entered: ask the server (the member list is not in the page),
+  // and let the token spin for a beat before reading it out.
   useEffect(() => {
+    setNeedFour(false);
     if (digits.length !== 4) {
       setPhase("idle");
+      setMember(null);
+      setProblem(null);
       return;
     }
     setPhase("checking");
-    const t = setTimeout(() => setPhase("done"), reduced ? 120 : 1100);
-    return () => clearTimeout(t);
+    setMember(null);
+    setProblem(null);
+    const ctl = new AbortController();
+    const wait = new Promise<void>((r) => setTimeout(r, reduced ? 120 : 1100));
+    const ask = fetch("/api/token", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ code: digits }),
+      signal: ctl.signal,
+    })
+      .then(async (res): Promise<{ m: PublicMember | null; p: "rate" | "net" | null }> => {
+        if (res.status === 429) return { m: null, p: "rate" };
+        if (res.status === 404) return { m: null, p: null };
+        if (!res.ok) return { m: null, p: "net" };
+        return { m: (await res.json()) as PublicMember, p: null };
+      })
+      .catch(() => ({ m: null, p: "net" as const }));
+    Promise.all([wait, ask]).then(([, r]) => {
+      if (ctl.signal.aborted) return;
+      setMember(r.m);
+      setProblem(r.p);
+      setPhase("done");
+    });
+    return () => ctl.abort();
   }, [digits, reduced]);
 
-  const member = useMemo(() => (phase === "done" ? byCode.get(digits) ?? null : null), [phase, digits]);
+  // Idle demo: every few seconds the token "types" a random example code, to
+  // show people what to do. It never touches the input and is not a real lookup.
+  useEffect(() => {
+    if (digits !== "" || reduced) {
+      setDemo("");
+      return;
+    }
+    let dead = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const at = (ms: number, fn: () => void) => timers.push(setTimeout(() => !dead && fn(), ms));
+    const loop = () => {
+      const code = String(Math.floor(Math.random() * 10000)).padStart(4, "0");
+      for (let i = 1; i <= 4; i++) at(i * 320, () => setDemo(code.slice(0, i)));
+      at(4 * 320 + 2200, () => setDemo(""));
+      at(4 * 320 + 3600, loop);
+    };
+    at(1200, loop);
+    return () => {
+      dead = true;
+      timers.forEach(clearTimeout);
+    };
+  }, [digits, reduced]);
+
   const status: TokenStatus = phase === "checking" ? "checking" : phase === "done" ? (member ? "found" : "miss") : "idle";
 
   const set = (v: string) => setDigits(v.replace(/\D/g, "").slice(0, 4));
@@ -60,12 +112,19 @@ export default function TokenSection() {
           <input
             id="pin"
             dir="ltr"
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                if (digits.length < 4) setNeedFour(true);
+                else (e.target as HTMLInputElement).blur();
+              }
+            }}
             value={digits}
             onChange={(e) => set(e.target.value)}
             inputMode="numeric"
             pattern="[0-9]*"
             maxLength={4}
             autoComplete="off"
+            enterKeyHint="go"
             placeholder="0000"
             aria-describedby="pin-result"
             className="mt-3 w-full lg:max-w-sm rounded-2xl border border-line bg-white px-5 py-4 text-center font-mono text-4xl font-medium tracking-[0.5em] text-ink shadow-sm outline-none placeholder:text-faint/50 focus:border-violet"
@@ -85,10 +144,15 @@ export default function TokenSection() {
             ))}
           </div>
 
+          <p className="mt-3 text-sm text-faint" role={needFour ? "alert" : undefined}>
+            {needFour ? t("needFour") : t("demoNote")}
+          </p>
+
           <div id="pin-result" aria-live="polite" className="mt-8 max-w-xl">
             {phase === "checking" && <p className="font-mono text-sm text-muted">{t("reading", { code: digits })}</p>}
-            {phase === "done" && !member && <NotFound code={digits} />}
-            {phase === "done" && member && <Result member={member} />}
+            {phase === "done" && problem && <Problem kind={problem} />}
+            {phase === "done" && !problem && !member && <NotFound code={digits} />}
+            {phase === "done" && member && <Result member={member} code={digits} />}
           </div>
         </div>
 
@@ -97,7 +161,7 @@ export default function TokenSection() {
             className="relative aspect-square w-full overflow-hidden rounded-[2rem]"
             style={{ background: "radial-gradient(110% 80% at 50% 15%, #2a2250 0%, #0d0c14 62%)", boxShadow: "0 30px 70px -30px rgb(10 10 12 / 0.55)" }}
           >
-            <TokenCanvas digits={digits} status={status} className="absolute inset-0 h-full w-full" />
+            <TokenCanvas digits={digits || demo} status={status} className="absolute inset-0 h-full w-full" />
           </div>
         </div>
       </div>
@@ -119,13 +183,23 @@ function NotFound({ code }: { code: string }) {
   );
 }
 
-function Result({ member }: { member: Member }) {
+function Problem({ kind }: { kind: "rate" | "net" }) {
+  const { t } = useI18n();
+  return (
+    <div className="rounded-3xl border border-miss/30 bg-miss/5 p-6">
+      <p className="display text-2xl">{t(kind === "rate" ? "tooMany" : "netError")}</p>
+      <p className="mt-2 text-muted">{t(kind === "rate" ? "tooManyBody" : "netErrorBody")}</p>
+    </div>
+  );
+}
+
+function Result({ member, code }: { member: PublicMember; code: string }) {
   const { t, role, countLine } = useI18n();
-  const years = new Set(member.roles.flatMap((r) => r.years.split("-"))).size;
+  const years = new Set(member.roles.map((r) => r.years)).size;
   return (
     <div className="rounded-3xl border border-line bg-white p-6 shadow-sm md:p-8">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-mono text-sm text-found">{t("tokenWord", { code: member.code })}</span>
+        <span className="font-mono text-sm text-found">{t("tokenWord", { code })}</span>
         {member.founder && <span className="rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">{t("cofounder")}</span>}
         {member.roles.some((r) => r.title.toLowerCase() === "president") && (
           <span className="rounded-full bg-violet px-3 py-1 text-xs font-semibold text-white">{t("president")}</span>

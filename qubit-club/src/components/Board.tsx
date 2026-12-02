@@ -1,18 +1,18 @@
 "use client";
 
-import { heads, highBoard, initials, prettyYears } from "@/lib/members";
+import { initials, prettyYears, type PublicRow } from "@/lib/format";
 import { site } from "@/data/site";
 import { useI18n } from "@/lib/i18n";
 
-type Row = { member: { code: string; name: string }; title: string };
+type Row = PublicRow;
 
 function Cards({ rows, dark = false }: { rows: Row[]; dark?: boolean }) {
   const { role } = useI18n();
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {rows.map(({ member, title }) => (
+      {rows.map(({ name, title }) => (
         <li
-          key={member.code + title}
+          key={name + title}
           className={`flex items-center gap-4 rounded-3xl p-5 ${dark ? "bg-ink text-white" : "bg-mist"}`}
         >
           <span
@@ -20,10 +20,10 @@ function Cards({ rows, dark = false }: { rows: Row[]; dark?: boolean }) {
               dark ? "bg-white/15" : "bg-white"
             }`}
           >
-            {initials(member.name)}
+            {initials(name)}
           </span>
           <span className="min-w-0">
-            <span className="block truncate font-semibold leading-snug">{member.name}</span>
+            <span className="block truncate font-semibold leading-snug">{name}</span>
             <span className={`block text-sm leading-snug ${dark ? "text-white/70" : "text-muted"}`}>{role(title)}</span>
           </span>
         </li>
@@ -32,7 +32,7 @@ function Cards({ rows, dark = false }: { rows: Row[]; dark?: boolean }) {
   );
 }
 
-export default function Board() {
+export default function Board({ highBoard, heads }: { highBoard: PublicRow[]; heads: PublicRow[] }) {
   const { t } = useI18n();
   if (highBoard.length === 0 && heads.length === 0) return null;
   return (

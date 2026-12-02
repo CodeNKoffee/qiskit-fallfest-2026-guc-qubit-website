@@ -1,11 +1,10 @@
 "use client";
 
 import { site } from "@/data/site";
-import { founders, presidents } from "@/lib/members";
 import { joinNames, useI18n } from "@/lib/i18n";
 import TokenCanvas from "./TokenCanvas";
 
-export default function Hero() {
+export default function Hero({ founderNames, presidentCount }: { founderNames: string[]; presidentCount: number }) {
   const { t } = useI18n();
   const university = t("university");
   const longName = t("longName");
@@ -22,7 +21,7 @@ export default function Hero() {
             ))}
           </h1>
           <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-muted md:text-xl">
-            {t("heroBody", { longName, university, year, names: joinNames(founders.map((f) => f.name), t("and")) })}
+            {t("heroBody", { longName, university, year, names: joinNames(founderNames, t("and")) })}
           </p>
           <div className="mt-9 flex max-w-md flex-col gap-3 sm:max-w-none sm:flex-row">
             <a href="#hall-of-fame" className="pill pill-ink w-full sm:w-auto">
@@ -54,7 +53,7 @@ export default function Hero() {
             <span className="display flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-lg text-white">Q</span>
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold">{t("heroCardTitle", { year })}</span>
-              <span className="block text-sm text-muted">{t("heroCardSub", { founders: founders.length, presidents: presidents.length })}</span>
+              <span className="block text-sm text-muted">{t("heroCardSub", { founders: founderNames.length, presidents: presidentCount })}</span>
             </span>
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-found/15 text-found">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

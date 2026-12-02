@@ -65,7 +65,13 @@ const en = {
   qiskitTitle: "IBM Qiskit Fall Fest 2026: Egypt",
   qiskitBody:
     "Qubit hosts the Egyptian edition at the {university}: a beginner-friendly, hands-on introduction to quantum computing, with a hackathon and official IBM Quantum certificates.",
-  visitEvent: "Visit the event site",
+    demoNote: "The digits on the token are an example. Type yours and press Enter.",
+  needFour: "Enter all four digits, then press Enter.",
+  tooMany: "Too many tries",
+  tooManyBody: "Please wait a minute and try again.",
+  netError: "Could not check the token",
+  netErrorBody: "Check your connection and try again.",
+visitEvent: "Visit the event site",
   footerAbout: "{longName} at the {university}. Est. {year}.",
   footerCredit: "© {year} Qubit. Built by Hatem Soliman.",
 };
@@ -127,7 +133,13 @@ const fr: Record<Key, string> = {
   qiskitTitle: "IBM Qiskit Fall Fest 2026 : Égypte",
   qiskitBody:
     "Qubit accueille l'édition égyptienne à l'{university} : une initiation pratique à l'informatique quantique, accessible aux débutants, avec un hackathon et des certificats officiels IBM Quantum.",
-  visitEvent: "Visiter le site de l'événement",
+    demoNote: "Les chiffres du jeton sont un exemple. Saisissez les vôtres et appuyez sur Entrée.",
+  needFour: "Saisissez les quatre chiffres, puis appuyez sur Entrée.",
+  tooMany: "Trop d'essais",
+  tooManyBody: "Patientez une minute puis réessayez.",
+  netError: "Impossible de vérifier le jeton",
+  netErrorBody: "Vérifiez votre connexion et réessayez.",
+visitEvent: "Visiter le site de l'événement",
   footerAbout: "{longName} à l'{university}. Fondé en {year}.",
   footerCredit: "© {year} Qubit. Réalisé par Hatem Soliman.",
 };
@@ -187,7 +199,13 @@ const ar: Record<Key, string> = {
   qiskitTitle: "IBM Qiskit Fall Fest 2026: مصر",
   qiskitBody:
     "تستضيف كيوبت النسخة المصرية في {university}: مدخل عملي مناسب للمبتدئين إلى الحوسبة الكمومية، مع هاكاثون وشهادات IBM Quantum الرسمية.",
-  visitEvent: "زيارة موقع الفعالية",
+    demoNote: "الأرقام على الرمز مجرد مثال. اكتب رمزك واضغط Enter.",
+  needFour: "أدخل الأرقام الأربعة ثم اضغط Enter.",
+  tooMany: "محاولات كثيرة",
+  tooManyBody: "يرجى الانتظار دقيقة ثم المحاولة مرة أخرى.",
+  netError: "تعذّر التحقق من الرمز",
+  netErrorBody: "تحقق من اتصالك وحاول مرة أخرى.",
+visitEvent: "زيارة موقع الفعالية",
   footerAbout: "{longName} في {university}. تأسس عام {year}.",
   footerCredit: "© {year} كيوبت. من تطوير حاتم سليمان.",
 };
@@ -247,7 +265,13 @@ const de: Record<Key, string> = {
   qiskitTitle: "IBM Qiskit Fall Fest 2026: Ägypten",
   qiskitBody:
     "Qubit richtet die ägyptische Ausgabe an der Deutschen Universität in Kairo aus: ein praxisnaher, anfängerfreundlicher Einstieg ins Quantencomputing, mit Hackathon und offiziellen IBM-Quantum-Zertifikaten.",
-  visitEvent: "Zur Veranstaltungsseite",
+    demoNote: "Die Ziffern auf dem Token sind ein Beispiel. Gib deine ein und drücke Enter.",
+  needFour: "Gib alle vier Ziffern ein und drücke Enter.",
+  tooMany: "Zu viele Versuche",
+  tooManyBody: "Bitte warte eine Minute und versuche es erneut.",
+  netError: "Token konnte nicht geprüft werden",
+  netErrorBody: "Prüfe deine Verbindung und versuche es erneut.",
+visitEvent: "Zur Veranstaltungsseite",
   footerAbout: "{longName} an der Deutschen Universität in Kairo. Gegründet {year}.",
   footerCredit: "© {year} Qubit. Entwickelt von Hatem Soliman.",
 };
@@ -258,6 +282,8 @@ const roleDict: Record<string, [string, string, string]> = {
   President: ["Président", "رئيس", "Präsident"],
   "Vice President": ["Vice-président", "نائب الرئيس", "Vizepräsident"],
   "Vice President of Technology": ["Vice-président technique", "نائب الرئيس للتكنولوجيا", "Vizepräsident für Technik"],
+  "Vice President of Research": ["Vice-président recherche", "نائب الرئيس للبحث العلمي", "Vizepräsident für Forschung"],
+  "Vice President of Education": ["Vice-président éducation", "نائب الرئيس للتعليم", "Vizepräsident für Bildung"],
   "Head of Fundraising": ["Responsable de la collecte de fonds", "رئيس التمويل", "Leitung Fundraising"],
   "Head of HR": ["Responsable RH", "رئيس الموارد البشرية", "Leitung Personal"],
   "Head of PR": ["Responsable des relations publiques", "رئيس العلاقات العامة", "Leitung Öffentlichkeitsarbeit"],

@@ -18,7 +18,12 @@ export const members: Member[] = [
     "code": "0002",
     "name": "Zeyad Attia",
     "founder": true,
-    "roles": [],
+    "roles": [
+      {
+        "years": "2023-2024",
+        "title": "Vice President of Education"
+      }
+    ],
     "qiskit": []
   },
   {
@@ -26,6 +31,10 @@ export const members: Member[] = [
     "name": "Youssef Adel",
     "founder": true,
     "roles": [
+      {
+        "years": "2023-2024",
+        "title": "Vice President of Research"
+      },
       {
         "years": "2025-2026",
         "title": "President"
