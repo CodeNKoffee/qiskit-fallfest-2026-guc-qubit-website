@@ -52,8 +52,6 @@ The seed data covers only the people named so far. Check these:
 - **Hatem Soliman's** 2025-2026 "ghost VP" is recorded as Consultant and Club Advisor only.
 - **Ali Waleed** is Head of Fundraising and an HR usher; his earlier history is still unknown.
 - **Pierre Emad Louka's** "Tech VP" is written out as Vice President of Technology.
-- **Qiskit Fall Fest link:** set `qiskitFallFestUrl` in `src/data/site.ts`. The
-  button stays hidden while it is empty.
 
 ## Privacy
 

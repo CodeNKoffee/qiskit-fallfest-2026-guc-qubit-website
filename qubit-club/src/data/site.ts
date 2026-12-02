@@ -14,5 +14,5 @@ export const site = {
   ],
 
   /** URL of the Qiskit Fall Fest site. Empty hides the button until it is set. */
-  qiskitFallFestUrl: "",
+  qiskitFallFestUrl: "https://qiskitfallfest-gucqubit.vercel.app/",
 } as const;
