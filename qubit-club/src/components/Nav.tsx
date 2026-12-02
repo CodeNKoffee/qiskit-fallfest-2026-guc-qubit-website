@@ -1,17 +1,20 @@
-import { site } from "@/data/site";
+"use client";
 
-const links = [
-  { href: "#hall-of-fame", label: "Hall of Fame" },
-  { href: "#board", label: "The board" },
-  { href: "#token", label: "Your token" },
-  { href: "#qiskit", label: "Qiskit Fall Fest" },
-];
+import { useI18n } from "@/lib/i18n";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Nav() {
+  const { t } = useI18n();
+  const links = [
+    { href: "#hall-of-fame", label: t("navHall") },
+    { href: "#board", label: t("navBoard") },
+    { href: "#token", label: t("navToken") },
+    { href: "#qiskit", label: t("navQiskit") },
+  ];
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/80 backdrop-blur-xl">
-      <nav className="shell flex h-[72px] items-center justify-between gap-3 sm:gap-6">
-        <a href="#top" className="display flex min-h-11 items-center gap-1.5 text-[1.3rem] sm:text-[1.55rem]" aria-label={`${site.name} home`}>
+      <nav className="shell flex h-[72px] items-center justify-between gap-2 sm:gap-6">
+        <a href="#top" dir="ltr" style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.035em" }} className="display flex min-h-11 items-center gap-1.5 text-[1.15rem] sm:text-[1.55rem]" aria-label={t("home")}>
           <span>Qubit</span>
           <span className="text-violet">GUC</span>
         </a>
@@ -24,10 +27,13 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <a href="#token" className="pill pill-ink !min-h-11 !px-5 !text-[0.9rem]">
-          <span className="sm:hidden">My token</span>
-          <span className="hidden sm:inline">Find your token</span>
-        </a>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <LanguageSwitcher />
+          <a href="#token" className="pill pill-ink !min-h-11 !px-4 !text-[0.85rem] sm:!px-5 sm:!text-[0.9rem]">
+            <span className="sm:hidden">{t("myToken")}</span>
+            <span className="hidden sm:inline">{t("findToken")}</span>
+          </a>
+        </div>
       </nav>
     </header>
   );

@@ -91,3 +91,19 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Arabic: right-to-left, Arabic typeface, and no letter-spacing (it breaks joined letters). */
+html[lang="ar"] body,
+html[lang="ar"] .display,
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .pill {
+  font-family: var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+html[lang="ar"] .eyebrow { text-transform: none; font-size: 0.85rem; }
+html[lang="ar"] .display { line-height: 1.25; font-weight: 700; }
+html[lang="ar"] h1.display, html[lang="ar"] h2.display { line-height: 1.2; }
+
+/* French runs longer than English: keep the hero headline inside small screens. */
+html[lang="fr"] #top h1 { font-size: clamp(1.5rem, 7.4vw, 5rem); }
+@media (min-width: 1024px) { html[lang="fr"] #top h1 { font-size: clamp(2.6rem, 4.3vw, 3.9rem); } }
